@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Marc ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{overflow:hidden;background:#0f172a;color:#fff}
+.slide{height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.slide.active{display:flex}
+h1{font-size:clamp(2rem,6vw,4rem);margin-bottom:20px}
+p{max-width:800px;line-height:1.8;font-size:1.1rem}
+button{margin-top:25px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer}
+.stars,.stars:after{position:fixed;inset:0;background:
+radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),
+radial-gradient(circle at 80% 20%,#fff 1px,transparent 2px),
+radial-gradient(circle at 40% 70%,#fff 1px,transparent 2px),
+radial-gradient(circle at 70% 80%,#fff 1px,transparent 2px);
+pointer-events:none}
+.card{background:rgba(255,255,255,.08);padding:25px;border-radius:20px;backdrop-filter:blur(10px)}
+.reason{margin:8px;padding:12px 18px;background:rgba(255,255,255,.08);border-radius:12px}
+#heart{font-size:50px;position:absolute;display:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<section class="slide active">
+<h1>Happy Birthday Marc 🎂</h1>
+<p>From Ade ❤️</p>
+<button onclick="next()">Begin Our Story</button>
+</section>
+
+<section class="slide">
+<h1>Your Special Day ✨</h1>
+<p>Today isn't just another day. It's the day someone amazing was born. I hope this year brings you happiness, success, good health, and countless reasons to smile.</p>
+<button onclick="next()">Next</button>
+</section>
+
+<section class="slide">
+<h1>Why You're Special 💕</h1>
+<div class="card">
+<div class="reason">Your smile can brighten a bad day.</div>
+<div class="reason">You make ordinary moments memorable.</div>
+<div class="reason">Your presence feels comforting.</div>
+<div class="reason">You have a good heart.</div>
+<div class="reason">Being around you feels easy.</div>
+</div>
+<button onclick="next()">Next</button>
+</section>
+
+<section class="slide">
+<h1>A Letter For You 💌</h1>
+<p>Marc, thank you for being part of my story. Even if we don't always have the perfect words, I hope you know that you matter more than you realize. I wish every dream you're chasing gets a little closer this year. Keep smiling, keep growing, and never forget how valuable you are. Happy Birthday. — Ade ❤️</p>
+<button onclick="next()">Play a Game</button>
+</section>
+
+<section class="slide">
+<h1>Catch My Heart ❤️</h1>
+<p>Catch the heart 8 times.</p>
+<p id="score">Score: 0/8</p>
+<div id="heart">❤️</div>
+<button onclick="startGame()">Start</button>
+</section>
+
+<section class="slide">
+<h1>Secret Gift 🎁</h1>
+<div class="card">
+<p>You unlocked the secret message:</p><br>
+<p><b>You didn't catch my heart today... because you've had it for a long time already. ❤️</b></p>
+</div>
+<button onclick="next()">Final Surprise</button>
+</section>
+
+<section class="slide">
+<h1>🎂 Happy Birthday Marc 🎂</h1>
+<p>May your days be filled with laughter, your nights with peace, and your future with everything you've been hoping for.</p>
+<br>
+<h2>With love, Ade ❤️</h2>
+</section>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+function next(){
+slides[current].classList.remove('active');
+current++;
+slides[current].classList.add('active');
+}
+
+let score=0;
+function startGame(){
+const heart=document.getElementById('heart');
+heart.style.display='block';
+move();
+heart.onclick=()=>{
+score++;
+document.getElementById('score').innerText='Score: '+score+'/8';
+move();
+if(score>=8){
+slides[current].classList.remove('active');
+current++;
+slides[current].classList.add('active');
+heart.style.display='none';
+}
+}
+}
+function move(){
+const h=document.getElementById('heart');
+h.style.left=Math.random()*(window.innerWidth-80)+'px';
+h.style.top=Math.random()*(window.innerHeight-80)+'px';
+}
+</script>
+</body>
+</html>
