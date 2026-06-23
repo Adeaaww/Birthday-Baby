@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Marc ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#07111f;color:white;overflow-x:hidden}
+section{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+text-align:center;padding:30px;position:relative;
+background:linear-gradient(180deg,#07111f,#0f172a);
+}
+h1{font-size:clamp(2.2rem,7vw,5rem);margin-bottom:20px}
+p{max-width:850px;line-height:1.9;font-size:1.1rem}
+.btn{
+margin-top:25px;padding:14px 28px;border:none;
+border-radius:999px;background:white;color:#111;
+font-weight:bold;cursor:pointer
+}
+.card{
+background:rgba(255,255,255,.08);
+padding:25px;border-radius:24px;
+backdrop-filter:blur(12px);
+max-width:900px
+}
+.star{
+position:fixed;background:white;border-radius:50%;
+animation:twinkle 3s infinite;
+}
+@keyframes twinkle{50%{opacity:.2}}
+.reason{
+margin:10px;padding:15px;border-radius:15px;
+background:rgba(255,255,255,.08)
+}
+#heart{
+font-size:55px;position:fixed;display:none;cursor:pointer;
+z-index:9999
+}
+.final{
+animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.confetti{
+position:fixed;top:-20px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<section id="s1">
+<h1>Happy Birthday Marc 🎂</h1>
+<p>For someone who makes ordinary days feel a little more special.</p>
+<a href="#s2"><button class="btn">Begin ❤️</button></a>
+</section>
+
+<section id="s2">
+<div class="card">
+<h1>✨ A Special Day ✨</h1>
+<p>
+Today is not just another date on the calendar.
+It's the day someone wonderful came into this world.
+I hope this year gives you countless reasons to smile,
+new adventures to enjoy, and beautiful memories you'll never forget.
+</p>
+</div>
+<a href="#s3"><button class="btn">Next</button></a>
+</section>
+
+<section id="s3">
+<h1>Why You're Special 💕</h1>
+<div class="card">
+<div class="reason">Your smile has a way of making everything feel lighter.</div>
+<div class="reason">You make conversations feel effortless.</div>
+<div class="reason">You bring comfort without even trying.</div>
+<div class="reason">You have a heart that's worth appreciating.</div>
+<div class="reason">You make memories feel meaningful.</div>
+</div>
+<a href="#s4"><button class="btn">Continue</button></a>
+</section>
+
+<section id="s4">
+<div class="card">
+<h1>💌 A Letter For You</h1>
+<p>
+Dear Marc,
+
+I don't know if I always say the right things, but today I want you to know that I genuinely wish the best for you.
+You deserve happiness, success, good health, and people who truly appreciate who you are.
+
+Thank you for the laughs, the conversations, and the moments that became memories.
+No matter where life takes you, I hope you never stop believing in yourself.
+
+Happy Birthday.
+
+— Ade ❤️
+</p>
+</div>
+<a href="#s5"><button class="btn">Play Game</button></a>
+</section>
+
+<section id="s5">
+<h1>🎮 Catch My Heart</h1>
+<p>Catch the heart 10 times to unlock your surprise.</p>
+<p id="score">Score: 0 / 10</p>
+<button class="btn" onclick="startGame()">Start Game</button>
+</section>
+
+<section id="s6">
+<div class="card">
+<h1>🎁 Secret Gift</h1>
+<p>
+You unlocked a secret message...
+</p>
+<br>
+<p><b>
+You didn't catch my heart today,
+because you've already had it for much longer than that. ❤️
+</b></p>
+</div>
+<a href="#s7"><button class="btn">Final Surprise</button></a>
+</section>
+
+<section id="s7">
+<h1 class="final">🎂 Happy Birthday Marc 🎂</h1>
+<p>
+May your future be brighter than every shooting star,
+your happiness bigger than every wish,
+and your life filled with everything you've been hoping for.
+</p>
+<br>
+<h2>With Love, Ade ❤️</h2>
+</section>
+
+<div id="heart">❤️</div>
+
+<script>
+for(let i=0;i<120;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.width=s.style.height=Math.random()*3+1+'px';
+s.style.left=Math.random()*100+'vw';
+s.style.top=Math.random()*100+'vh';
+s.style.opacity=Math.random();
+document.body.appendChild(s);
+}
+
+let score=0;
+function startGame(){
+const heart=document.getElementById('heart');
+heart.style.display='block';
+moveHeart();
+
+heart.onclick=()=>{
+score++;
+document.getElementById('score').innerText='Score: '+score+' / 10';
+moveHeart();
+
+if(score>=10){
+heart.style.display='none';
+location.hash='s6';
+}
+}
+}
+
+function moveHeart(){
+const h=document.getElementById('heart');
+h.style.left=Math.random()*(window.innerWidth-80)+'px';
+h.style.top=Math.random()*(window.innerHeight-80)+'px';
+}
+
+function confetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement('div');
+c.className='confetti';
+c.innerHTML='✨';
+c.style.left=Math.random()*100+'vw';
+c.style.animationDuration=(Math.random()*3+2)+'s';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+}
+}
+setTimeout(confetti,1000);
+</script>
+
+</body>
+</html>
